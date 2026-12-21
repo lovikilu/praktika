@@ -1,0 +1,14 @@
+
+ @include mobile{
+        .hero{
+            background-color: #ff0000 !important;
+            color: azure;
+            height: 300px;
+        }
+    }
+@include small-tablet{
+    .hero{
+        background-color: #2b10f8;
+    }
+}
+

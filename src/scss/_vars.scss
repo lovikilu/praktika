@@ -1,12 +1,17 @@
-// если вы хотите использовать sass-переменные - удалите root
-// colors
-:root {
-  // base
-  --font-family: "Open Sans", sans-serif;
-  --content-width: 1170px;
-  --container-offset: 15px;
-  --container-width: calc(var(--content-width) + (var(--container-offset) * 2));
+//ЦВЕТА
+$primary-color: #173F32;
+$primary-hover: lighten($primary-color, 10%);
+$dark-color: #173F32;
+$light-color: #D8F36A;
+$secondary-color: #FFE8AD;
+$cards-color: #87fe00;
+$transition: all 5s ease;
 
-  // colors
-  --light-color: #fff;
-}
+//ШРИФТЫ
+$font-main: 'BalsamiqSans';
+$font-size-base: 16px;
+
+//ОТСТУПЫ
+$gap-sm: 0.5rem;
+$gap-md: 1rem;
+$gap-lg: 2rem;

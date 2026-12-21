@@ -1,3 +1,28 @@
 <header class="header">
-  <div class="container"></div>
+  <div class="container">
+    <!-- Логотип -->
+    <img class="header__logo" src="../img/svg/logo.svg">
+
+    <!-- Кнопка-бургер (сниппет g-burger) -->
+    <button class="btn-reset burger"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            data-burger>
+      <span class="burger__line"></span>
+    </button>
+
+    <!-- Навигация (обязательно с data-menu) -->
+    <nav class="header__nav" data-menu>
+      <ul class="header__list">
+        <li><a href="#main" class="header__link" data-menu-item>Главная</a></li>
+        <li><a href="#about" class="header__link" data-menu-item>Рецепты</a></li>
+        <li><a href="#services" class="header__link" data-menu-item>О нас</a></li> 
+      </ul>
+    </nav>
+    <div class="header__favorite">
+      <a href="#favorite" class="header__link" data-menu-item>
+        <img src="../img/svg/favorite.svg">
+      </a>
+    </div>
+  </div>
 </header>
