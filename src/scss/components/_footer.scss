@@ -1,0 +1,339 @@
+.footer {
+  background-color: $primary-color; 
+  color: #ffffff;
+  font-family: 'BalsamiqSans', sans-serif;
+  padding: 40px 0 20px;
+  margin-top: 60px;
+  border-radius: 30px 30px 0px 0px;
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: clamp(16px, 3vw, 40px);
+    padding-bottom: 30px;
+    border-bottom: 2px solid $light-color; 
+  }
+
+  &__col {
+    &--about {
+      flex: 0 1 clamp(220px, 28vw, 400px);
+    }
+
+    &--nav {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-left: 2px solid $light-color;
+      border-right: 2px solid $light-color;
+      padding: 0 clamp(20px, 8vw, 150px);
+    }
+
+    &--social {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__logo {
+    height: clamp(40px, 4.5vw, 55px);
+    width: auto;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  &__desc {
+    font-size: clamp(14px, 1.4vw, 16px);
+    line-height: 1.5;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  &__title {
+    color: $light-color; 
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 500;
+    margin: 0 0 16px 0;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &--social {
+      gap: 14px;
+    }
+  }
+
+  &__link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: clamp(15px, 1.6vw, 18px);
+    transition: $transition;
+
+    &:hover {
+      color: $light-color;
+    }
+  }
+
+  &__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: clamp(14px, 1.4vw, 16px);
+    transition: $transition;
+
+    &:hover {
+      color: $light-color;
+    }
+  }
+
+  &__social-icon {
+    width: clamp(20px, 2vw, 24px);
+    height: clamp(20px, 2vw, 24px);
+    display: block;
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    font-size: clamp(12px, 1.2vw, 14px);
+    color: #ffffff;
+  }
+
+  &__copy,
+  &__rights {
+    opacity: 0.9;
+  }
+}
+
+/* ================= ПЛАНШЕТ / УЗКИЙ ЭКРАН (до 768px) ================= */
+@media (max-width: 768px) {
+  .footer {
+    padding: 28px 0 16px;
+
+    .container {
+      padding: 0 16px;
+    }
+
+    &__top {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Лого + описание — на всю ширину сверху */
+    &__col--about {
+      flex: 0 0 100%;
+      order: 1;
+      max-width: 100%;
+      padding-bottom: 20px;
+      border-bottom: 1px solid $light-color;
+      text-align: left;
+    }
+
+    &__logo {
+      height: 42px;
+      margin: 0 auto;
+    }
+
+    &__desc {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* Навигация и соцсети — рядом, по 50% */
+    &__col--nav {
+      flex: 1 1 50%;
+      order: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 16px 20px 0;
+      border-left: none;
+      border-top: none;
+      border-bottom: none;
+      border-right: 1px solid $light-color;
+    }
+
+    &__col--social {
+      flex: 1 1 50%;
+      order: 3;
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 0 20px 16px;
+      border: none;
+    }
+
+    &__title {
+      font-size: 17px;
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+
+    &__list {
+      gap: 10px;
+    }
+
+    &__link,
+    &__social-link {
+      font-size: 15px;
+    }
+
+    &__social-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    &__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0;
+      padding-top: 16px;
+      border-top: 1px solid $light-color;
+      font-size: 12px;
+    }
+  }
+}
+
+/* ================= ТЕЛЕФОН (как на 2-м фото) ================= */
+@media (max-width: 576px) {
+  .footer {
+    padding: 24px 0 14px;
+
+    .container {
+      padding: 0 16px;
+    }
+
+    &__top {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Лого и описание — сверху по центру, на всю ширину */
+    &__col--about {
+      flex: 0 0 100%;
+      order: 1;
+      max-width: 100%;
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid $light-color;
+    }
+
+    &__logo {
+      height: 38px;
+      margin: 0 auto 12px;
+    }
+
+    &__desc {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* Навигация и соцсети — рядом, по 50% */
+    &__col--nav {
+      flex: 1 1 50%;
+      order: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 16px 20px 0;
+      border-left: none;
+      border-top: none;
+      border-bottom: none;
+      border-right: 1px solid $light-color;
+    }
+
+    &__col--social {
+      flex: 1 1 50%;
+      order: 3;
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px 0 20px 16px;
+    }
+
+    &__title {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    &__list {
+      gap: 10px;
+    }
+
+    &__link,
+    &__social-link {
+      font-size: 15px;
+    }
+
+    &__social-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    &__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0;
+      padding-top: 16px;
+      border-top: 1px solid $light-color;
+      font-size: 12px;
+    }
+  }
+}
+
+/* ================= ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ ================= */
+@media (max-width: 360px) {
+  .footer {
+    &__title {
+      font-size: 14px;
+    }
+
+    &__link,
+    &__social-link {
+      font-size: 13px;
+    }
+
+    &__social-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    &__bottom {
+      font-size: 11px;
+    }
+  }
+}

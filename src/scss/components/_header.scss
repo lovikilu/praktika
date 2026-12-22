@@ -2,6 +2,7 @@
   height: 70px;
   font-family: 'BalsamiqSans';
   font-size: 24px;
+
   .container {
     display: flex;
     align-items: center;
@@ -12,12 +13,14 @@
   }
 
   &__logo {
-    height: 45px;
+    height:clamp(36px, 4vw, 45px);
     flex-shrink: 0;
   }
 
-  &__favorite{
+  &__favorite {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
   }
 
   &__list {
@@ -28,21 +31,24 @@
     padding: 0;
     list-style: none;
   }
+
   &__link {
     text-decoration: none;
     color: #333;
     font-weight: 500;
     transition: $transition;
+
     &:hover {
-      color: #fffbfa;
+      color: $primary-hover;
     }
   }
 
   &__nav {
-    margin-inline: auto ;
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: center;
+
     @include small-tablet {
       position: fixed;
       top: 70px;
@@ -52,7 +58,9 @@
       height: calc(100vh - 70px);
       background: #fff;
       transition: right 0.4s ease;
-      box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      margin-inline: 0;
 
       &.menu--active {
         right: 0;
@@ -61,6 +69,7 @@
       .header__list {
         flex-direction: column;
         padding: 2rem 1rem;
+        gap: 24px;
       }
     }
   }
@@ -71,6 +80,76 @@
 
     @include small-tablet {
       display: block;
+    }
+  }
+}
+
+/* ================= АДАПТИВ ШАПКИ ================= */
+
+@media (max-width: 768px) {
+  .header {
+    .container {
+      padding-inline: 16px;
+      gap: 12px;
+      justify-content: flex-start;   // убираем space-between
+    }
+
+    &__logo {
+      margin-right: 0;               // логотип не толкает остальных
+    }
+
+    &__nav {
+      position: fixed;
+      top: 70px;
+      right: -100%;
+      width: 80%;
+      max-width: 300px;
+      height: calc(100vh - 70px);
+      background: #fff;
+      transition: right 0.4s ease;
+      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      margin-inline: 0;
+
+      &.menu--active {
+        right: 0;
+      }
+
+      .header__list {
+        flex-direction: column;
+        padding: 2rem 1rem;
+        gap: 24px;
+      }
+    }
+
+    .burger {
+      display: block;
+      order: 0;                      // сбрасываем order
+      margin: 0 0 0 auto;            // margin-left: auto прижимает к правому краю
+    }
+
+    &__favorite {
+      order: 0;
+      margin: 3px 0 0 14px;            // ровный зазор от бургера, на одной высоте
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    font-size: 20px;
+
+    .container {
+      padding-inline: 12px;
+    }
+
+    &__favorite {
+      margin: 3px 0 0 10px;            // чуть меньше зазор на узких экранах
+    }
+
+    &__nav {
+      width: 100%;
+      max-width: 100%;
     }
   }
 }
