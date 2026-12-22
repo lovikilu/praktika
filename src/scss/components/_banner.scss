@@ -1,0 +1,95 @@
+.banner{
+  margin-top: 40px;
+  .recipe-banner {
+    position: relative;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    
+    &__content {
+      position: relative;
+      z-index: 3;
+      padding-left: 70px;
+      padding-top: 10px;
+      max-width: 400px;
+    }
+
+    &__text {
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #000000; 
+      margin-bottom: 24px;
+    }
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: $primary-color; 
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    &__btn:hover {
+      background-color: #0d2520;
+    }
+
+    &__image-form {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 55%;
+      min-width: 450px;
+      max-width: 850px;
+    }
+
+    &__form {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    &__image-cover {
+      position: relative;
+      z-index: 1;
+      margin-left: auto;
+      width: 65%;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    &__cover {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+
+
+
+
+
+/*@include mobile{
+        .hero{
+            background-color: #ff0000 !important;
+            color: azure;
+            height: 300px;
+        }
+    }
+@include small-tablet{
+    .hero{
+        background-color: #2b10f8;
+    }
+}*/
