@@ -1,22 +1,46 @@
 <section class="feedback">
   <div class="container">
-    <div class="feedback__content">
-      <h1 class="feedback__title">Обратная связь</h1>
+    <div class="feedback__wrapper">
+      
+      <!-- Левая колонка -->
+      <div class="feedback__content">
+        <h2 class="feedback__title">Обратная связь</h2>
+        <p class="feedback__text">
+          Есть вопрос, идея для рецепта или пожелание?
+          Напиши нам — ответим на твою почту.
+        </p>
+      </div>
 
-      <p class="feedback__text">
-        Есть вопрос, идея для рецепта или пожелание?
-        Напиши нам — ответим на твою почту.
-      </p>
+      <!-- Правая колонка — форма -->
+      <form class="feedback__form" id="feedbackForm" novalidate>
+        <div class="feedback__field">
+          <label class="feedback__label" for="email">Электронная почта</label>
+          <input
+            class="feedback__input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@example.com"
+            required
+          >
+        </div>
+
+        <div class="feedback__field">
+          <label class="feedback__label" for="message">Сообщение</label>
+          <textarea
+            class="feedback__input feedback__textarea"
+            id="message"
+            name="message"
+            placeholder="Напиши своё сообщение"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <button class="feedback__btn" type="submit">Отправить сообщение</button>
+      </form>
+
     </div>
-
-    <form class="form__email">
-      <label for="email">Ваш email:</label>
-      <input type="email" id="email" name="email" required>
-
-      <label for="message">Сообщение:</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
-
-      <button type="submit">Отправить</button>
-    </form>
   </div>
+  <div class="toast" id="toast">Сообщение отправлено</div>
 </section>

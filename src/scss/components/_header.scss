@@ -2,6 +2,8 @@
   height: 70px;
   font-family: 'BalsamiqSans';
   font-size: 24px;
+  position: relative;
+  z-index: 50;
 
   .container {
     display: flex;
@@ -13,14 +15,16 @@
   }
 
   &__logo {
-    height:clamp(36px, 4vw, 45px);
+    height: clamp(36px, 4vw, 45px);
     flex-shrink: 0;
+    z-index: 120;
   }
 
   &__favorite {
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    z-index: 120;
   }
 
   &__list {
@@ -54,13 +58,20 @@
       top: 70px;
       right: -100%;
       width: 80%;
-      max-width: 300px;
+      max-width: 320px;
       height: calc(100vh - 70px);
-      background: #fff;
+      background: #fcf4df;
       transition: right 0.4s ease;
-      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
       z-index: 100;
       margin-inline: 0;
+
+      // Прижимаем содержимое к верхнему левому углу
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 24px 0 0;
 
       &.menu--active {
         right: 0;
@@ -68,8 +79,23 @@
 
       .header__list {
         flex-direction: column;
-        padding: 2rem 1rem;
-        gap: 24px;
+        align-items: flex-start;
+        padding: 0 1.5rem;
+        gap: 16px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .header__link {
+        font-size: 22px;
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+
+        &:last-child {
+          border-bottom: none;
+        }
       }
     }
   }
@@ -77,6 +103,7 @@
   .burger {
     @include burger;
     display: none;
+    z-index: 120;
 
     @include small-tablet {
       display: block;
@@ -91,11 +118,6 @@
     .container {
       padding-inline: 16px;
       gap: 12px;
-      justify-content: flex-start;   // убираем space-between
-    }
-
-    &__logo {
-      margin-right: 0;               // логотип не толкает остальных
     }
 
     &__nav {
@@ -103,13 +125,19 @@
       top: 70px;
       right: -100%;
       width: 80%;
-      max-width: 300px;
+      max-width: 320px;
       height: calc(100vh - 70px);
-      background: #fff;
+      background: #fcf4df;
       transition: right 0.4s ease;
-      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
       z-index: 100;
       margin-inline: 0;
+
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-top: 24px;
 
       &.menu--active {
         right: 0;
@@ -117,20 +145,35 @@
 
       .header__list {
         flex-direction: column;
-        padding: 2rem 1rem;
-        gap: 24px;
+        align-items: flex-start;
+        padding: 0 1.5rem;
+        gap: 16px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .header__link {
+        font-size: 22px;
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+
+        &:last-child {
+          border-bottom: none;
+        }
       }
     }
 
     .burger {
       display: block;
-      order: 0;                      // сбрасываем order
-      margin: 0 0 0 auto;            // margin-left: auto прижимает к правому краю
+      order: 0;
+      margin: 0 0 0 auto;
     }
 
     &__favorite {
       order: 0;
-      margin: 3px 0 0 14px;            // ровный зазор от бургера, на одной высоте
+      margin: 0 0 0 14px;
     }
   }
 }
@@ -144,12 +187,12 @@
     }
 
     &__favorite {
-      margin: 3px 0 0 10px;            // чуть меньше зазор на узких экранах
+      margin: 0 0 0 10px;
     }
 
     &__nav {
-      width: 100%;
-      max-width: 100%;
+      width: 85%;
+      max-width: 320px;
     }
   }
 }
