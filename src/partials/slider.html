@@ -1,0 +1,40 @@
+<section id="cards" class="cards">
+    <div class="container">
+        <div class="cards__stars" aria-hidden="true" data-stars="60"></div>
+
+        <div class="cards__text">
+            <h1 class="cards__text_h1">Популярные рецепты</h1>
+        </div>
+
+        <!-- Контейнер для горизонтальной прокрутки -->
+        <div class="cards__list">
+            <!-- Кнопки листания по 4 карточки -->
+            <button class="cards__nav cards__nav_prev" id="prevBtn" aria-label="Назад">&#60;</button>
+
+            <ul class="cards__list_ul" id="cardsList"></ul>
+
+            <button class="cards__nav cards__nav_next" id="nextBtn" aria-label="Вперёд">&#62;</button>
+        </div>
+    </div>
+</section>
+
+<!-- Модальное окно -->
+<div class="modal" id="recipeModal">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+        <button type="button" class="modal__close" aria-label="Закрыть">&times;</button>
+
+        <img class="modal__img" src="" alt="">
+        <div class="modal__meta">
+        <span class="modal__date"></span>
+        <span class="modal__category"></span>
+        </div>
+        <h3 class="modal__title"></h3>
+        <p class="modal__desc"></p>
+
+        <div class="modal__steps">
+        <h4>Способ приготовления:</h4>
+        <ol id="modalSteps"></ol>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+<section id="menuCards" class="menu-cards">
+  <div class="container">
+    <div class="menu-cards__header">
+      <h2 class="menu-cards__title">Что сегодня <br> приготовим?</h2>
+      <div class="menu-cards__filters" id="menuFilters">
+        <button class="menu-cards__filter is-active" data-filter="all">Все рецепты</button>
+        <button class="menu-cards__filter" data-filter="Завтрак">Завтраки</button>
+        <button class="menu-cards__filter" data-filter="Обед">Обеды</button>
+        <button class="menu-cards__filter" data-filter="Ужин">Ужины</button>
+        <button class="menu-cards__filter" data-filter="Перекус">Перекусы</button>
+        <button class="menu-cards__filter" data-filter="Десерт">Десерты</button>
+      </div>
+    </div>
+
+    <ul class="menu-cards__grid" id="menuList"></ul>
+  </div>
+</section>
+
+<!-- Модалка новой секции -->
+<div class="modal" id="menuModal">
+  <div class="modal__overlay"></div>
+  <div class="modal__content">
+    <button type="button" class="modal__close" aria-label="Закрыть">&times;</button>
+    <img class="modal__img" src="" alt="">
+    <div class="modal__meta">
+      <span class="modal__date"></span>
+      <span class="modal__category"></span>
+    </div>
+    <h3 class="modal__title"></h3>
+    <p class="modal__desc"></p>
+    <div class="modal__steps">
+      <h4>Способ приготовления:</h4>
+      <ol id="menuSteps"></ol>
+    </div>
+  </div>
+</div>
